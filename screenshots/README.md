@@ -1,17 +1,22 @@
-﻿# Required Screenshots & Evidence Checklist
+﻿# Screenshots & Evidence Checklist
 
-Save captured screenshots in `screenshots/` without any `.pem` keys, passwords, or AWS access keys visible.
+> **Security Reminder:** Never upload `.pem` private key contents, AWS passwords, IAM access keys, or secret tokens.
 
-- [ ] `01-vpc-list-ap-southeast-2.png` — `ewb-vpc-a` (`10.10.0.0/16`) and `ewb-vpc-b` (`10.20.0.0/16`) in `ap-southeast-2`
-- [ ] `02-subnets-and-igw.png` — Subnets (`10.10.1.0/24`, `10.10.2.0/24`, `10.20.1.0/24`) and `ewb-igw-a`
-- [ ] `03-peering-active.png` — `ewb-a-b-peer` showing **Active** status
-- [ ] `04-route-table-a-public.png` — `ewb-rt-a-public` routes + subnet association
-- [ ] `05-route-table-a-private.png` — `ewb-rt-a-private` routes + subnet association
-- [ ] `06-route-table-b-private.png` — `ewb-rt-b-private` routes + subnet association
-- [ ] `07-security-groups.png` — Inbound rules for `ewb-sg-bastion`, `ewb-sg-app-a`, `ewb-sg-app-b`
-- [ ] `08-ec2-instances-isolation.png` — `ewb-bastion` (Public IP) and `ewb-app-a` / `ewb-app-b` (No Public IP)
-- [ ] `09-test-bastion-and-app-a-ssh.png` — **Pending**
-- [ ] `10-test-forward-ping-app-a-to-b.png` — **Pending**
-- [ ] `11-test-ssh-app-b-and-reverse-ping.png` — **Pending**
-- [ ] `12-test-controlled-failure-and-recovery.png` — **Pending**
-- [ ] `13-cleanup-verification.png` — Resource & billing cleanup proof
+## Uploaded Console Evidence (Cropped)
+
+- [x] `01-subnet-ewb-a-private.jpg` — `ewb-a-private` subnet created in `ewb-vpc-a` (`ap-southeast-2`)
+- [x] `02-route-table-ewb-rt-a-public-initial.jpg` — `ewb-rt-a-public` initial local route (`10.10.0.0/16 -> local`)
+- [x] `03-security-group-ewb-sg-bastion-initial.jpg` — `ewb-sg-bastion` created in `ewb-vpc-a`
+- [x] `04-subnet-ewb-b-private.jpg` — `ewb-b-private` subnet created in `ewb-vpc-b`
+- [x] `05-route-table-ewb-rt-a-public-igw.jpg` — `ewb-rt-a-public` updated with `0.0.0.0/0 -> ewb-igw-a`
+- [x] `06-security-group-ewb-sg-bastion-ssh.jpg` — `ewb-sg-bastion` updated with inbound SSH (TCP 22) rule
+
+## Remaining Evidence Needed (Pending)
+
+- [ ] `07-vpc-peering-active.png` — Active `ewb-a-b-peer` peering connection
+- [ ] `08-route-tables-peering-and-associations.png` — Final `ewb-rt-a-public`, `ewb-rt-a-private`, and `ewb-rt-b-private` peering routes & subnet associations
+- [ ] `09-security-groups-app-a-and-b.png` — `ewb-sg-app-a` and `ewb-sg-app-b` rules
+- [ ] `10-ec2-instances-isolation.png` — `ewb-bastion` (Public IP) and `ewb-app-a` / `ewb-app-b` (No Public IP)
+- [ ] `11-test-ssh-and-ping-results.png` — **Pending:** Live SSH & forward/reverse ping outputs
+- [ ] `12-test-controlled-failure-and-recovery.png` — **Pending:** Controlled ICMP rule removal & recovery
+- [ ] `13-cleanup-verification.png` — Post-lab cleanup verification
