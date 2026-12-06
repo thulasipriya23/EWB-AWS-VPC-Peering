@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Actual Uploaded AWS Console Evidence (9 Genuine Screenshots)
+## 1. Actual Uploaded AWS Console Evidence (10 Genuine Screenshots)
 
 | File | What It Actually Proves | Related Checklist Item |
 |---|---|---|
@@ -51,4 +51,5 @@
 5. [05-bastion-ssh-flow.svg](../docs/diagrams/05-bastion-ssh-flow.svg)
 6. [06-connectivity-testing-procedure.svg](../docs/diagrams/06-connectivity-testing-procedure.svg)
 7. [07-aws-cleanup-checklist.svg](../docs/diagrams/07-aws-cleanup-checklist.svg)
+
 
