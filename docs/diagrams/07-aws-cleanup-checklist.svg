@@ -1,0 +1,43 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="580" fill="#F8FAFC"/>
+  <rect width="1100" height="68" fill="#232F3E"/>
+  <text x="32" y="34" fill="#FFFFFF" font-size="22" font-weight="bold">7. AWS Resource Cleanup Checklist (Dependency Order)</text>
+  <text x="32" y="55" fill="#FF9900" font-size="13" font-weight="bold">ILLUSTRATIVE DOCUMENTATION — POST-EVIDENCE TEARDOWN SEQUENCE</text>
+
+  <rect x="45" y="105" width="320" height="390" rx="10" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.5"/>
+  <rect x="45" y="105" width="320" height="44" rx="10" fill="#B91C1C"/>
+  <text x="205" y="133" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold">Phase 1: Compute &amp; Keys</text>
+  <text x="68" y="182" fill="#1E293B" font-size="14">[ ] Save all screenshots first</text>
+  <text x="68" y="218" fill="#1E293B" font-size="14">[ ] Terminate ewb-bastion</text>
+  <text x="68" y="254" fill="#1E293B" font-size="14">[ ] Terminate ewb-app-a</text>
+  <text x="68" y="290" fill="#1E293B" font-size="14">[ ] Terminate ewb-app-b</text>
+  <text x="68" y="326" fill="#1E293B" font-size="14">[ ] Confirm EBS volumes deleted</text>
+  <text x="68" y="362" fill="#1E293B" font-size="14">[ ] Release any Elastic IPs</text>
+  <text x="68" y="398" fill="#1E293B" font-size="14">[ ] Delete EC2 key pair (if unused)</text>
+  <text x="68" y="455" fill="#64748B" font-size="12">Wait for instances to terminate so ENIs clear</text>
+
+  <rect x="390" y="105" width="320" height="390" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5"/>
+  <rect x="390" y="105" width="320" height="44" rx="10" fill="#D97706"/>
+  <text x="550" y="133" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold">Phase 2: Peering &amp; Network</text>
+  <text x="413" y="182" fill="#1E293B" font-size="14">[ ] Delete peering routes (3 tables)</text>
+  <text x="413" y="218" fill="#1E293B" font-size="14">[ ] Delete ewb-a-b-peer</text>
+  <text x="413" y="254" fill="#1E293B" font-size="14">[ ] Delete ewb-sg-bastion/app-a/app-b</text>
+  <text x="413" y="290" fill="#1E293B" font-size="14">[ ] Disassociate &amp; delete route tables</text>
+  <text x="413" y="326" fill="#1E293B" font-size="14">[ ] Delete 3 lab subnets</text>
+  <text x="413" y="362" fill="#1E293B" font-size="14">[ ] Detach &amp; delete ewb-igw-a</text>
+  <text x="413" y="398" fill="#1E293B" font-size="14">[ ] Delete ewb-vpc-a &amp; ewb-vpc-b</text>
+  <text x="413" y="455" fill="#64748B" font-size="12">AWS enforces strict dependency order</text>
+
+  <rect x="735" y="105" width="320" height="390" rx="10" fill="#FFFFFF" stroke="#1E8449" stroke-width="2.5"/>
+  <rect x="735" y="105" width="320" height="44" rx="10" fill="#1E8449"/>
+  <text x="895" y="133" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold">Phase 3: Final Audit</text>
+  <text x="758" y="182" fill="#1E293B" font-size="14">[ ] Filter ap-southeast-2 by project tag</text>
+  <text x="758" y="218" fill="#1E293B" font-size="14">[ ] Verify 0 running EC2 instances</text>
+  <text x="758" y="254" fill="#1E293B" font-size="14">[ ] Verify 0 unattached EBS volumes</text>
+  <text x="758" y="290" fill="#1E293B" font-size="14">[ ] Verify 0 public IPv4 allocations</text>
+  <text x="758" y="326" fill="#1E293B" font-size="14">[ ] Check AWS Billing dashboard</text>
+  <text x="758" y="362" fill="#1E293B" font-size="14">[ ] Capture 13-cleanup-verification.png</text>
+  <text x="758" y="455" fill="#64748B" font-size="12">Note: AWS Billing metrics can lag a few hours</text>
+
+  <text x="550" y="540" text-anchor="middle" fill="#475569" font-size="13">Always preserve project evidence before starting teardown</text>
+</svg>

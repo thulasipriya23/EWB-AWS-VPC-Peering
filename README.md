@@ -1,6 +1,6 @@
 ﻿# AWS VPC Peering Project
 
-A beginner-friendly, professional AWS networking project demonstrating private cross-VPC communication between two non-overlapping Amazon VPCs (`ewb-vpc-a` and `ewb-vpc-b`) in **Asia Pacific (Sydney) — `ap-southeast-2`**, administered securely through a single **Bastion Host** using **SSH ProxyJump**.
+A professional, beginner-friendly AWS networking project demonstrating private cross-VPC communication between two non-overlapping Amazon VPCs (`ewb-vpc-a` and `ewb-vpc-b`) in **Asia Pacific (Sydney) — `ap-southeast-2`**, administered securely through a single **Bastion Host** using **SSH ProxyJump**.
 
 ---
 
@@ -16,32 +16,47 @@ A beginner-friendly, professional AWS networking project demonstrating private c
 | **VPC Peering (`ewb-a-b-peer`)** | **Active** (`ewb-vpc-a` ↔ `ewb-vpc-b`) |
 | **Route Tables** | Peering routes configured across public and private route tables |
 | **Security Groups** | Least-privilege SSH and ICMP rules configured |
-| **SSH & Ping Connectivity Tests** | **Pending** (awaiting actual test execution and evidence) |
+| **SSH & Ping Connectivity Tests** | **Pending** (awaiting actual test execution and terminal evidence) |
 
-> **Verification Notice:** Infrastructure, peering, routing, and security group rules are configured, **however SSH and ICMP ping connectivity tests are still `Pending`** until real terminal outputs and screenshots are captured.
+> **Evidence vs. Illustrations Notice:**
+> - **Actual Uploaded AWS Console Evidence:** 6 genuine setup screenshots are preserved in [screenshots/](screenshots/) and tracked in [screenshots/README.md](screenshots/README.md).
+> - **Illustrative Documentation Diagrams:** 7 AWS-style architecture and workflow diagrams are provided in `docs/diagrams/` purely as **illustrative documentation** (they are not AWS Console screenshots).
+> - **Connectivity Tests:** SSH and ICMP ping tests remain **Pending** until real outputs are captured.
 
 ---
 
-## Repository Structure
+## Illustrative Architecture & Workflow Diagrams (`docs/diagrams/`)
 
-| File | Contents |
+*(Labeled as illustrative documentation—not AWS Console screenshots.)*
+
+1. [VPC Peering Architecture Diagram](docs/diagrams/01-vpc-peering-architecture.svg)
+2. [Subnet Architecture Diagram](docs/diagrams/02-subnet-architecture.svg)
+3. [Route Table Traffic Flow Diagram](docs/diagrams/03-route-table-traffic-flow.svg)
+4. [Security Group Communication Diagram](docs/diagrams/04-security-group-communication.svg)
+5. [Bastion Host SSH Connection Flow Diagram](docs/diagrams/05-bastion-ssh-flow.svg)
+6. [Forward & Reverse Connectivity Testing Procedure Diagram](docs/diagrams/06-connectivity-testing-procedure.svg)
+7. [AWS Resource Cleanup Checklist Visual](docs/diagrams/07-aws-cleanup-checklist.svg)
+
+---
+
+## Documentation & Evidence Index
+
+| Resource | Purpose |
 |---|---|
-| [README.md](README.md) | Project overview, deployment status, and documentation index |
-| [docs/01-architecture.md](docs/01-architecture.md) | AWS architecture diagram (Mermaid + ASCII) and traffic flow design |
-| [docs/02-vpc-and-subnets.md](docs/02-vpc-and-subnets.md) | VPC, subnet, Internet Gateway, and CIDR allocation documentation |
-| [docs/03-route-tables.md](docs/03-route-tables.md) | Route table entries, subnet associations, and routing rationale |
-| [docs/04-vpc-peering.md](docs/04-vpc-peering.md) | Active VPC peering configuration and AWS peering constraints |
-| [docs/05-bastion-host.md](docs/05-bastion-host.md) | Bastion host architecture and key-safe SSH ProxyJump guide |
-| [docs/06-security-groups.md](docs/06-security-groups.md) | Security group inbound/outbound rules and stateful firewall logic |
-| [docs/07-ec2-instances.md](docs/07-ec2-instances.md) | EC2 instance specifications, IP plan, and isolation details |
-| [docs/08-connectivity-testing.md](docs/08-connectivity-testing.md) | Step-by-step SSH/ping test procedures & **Pending** results tracker |
-| [screenshots/README.md](screenshots/README.md) | Required screenshot checklist for project evidence |
-| [docs/09-conclusion.md](docs/09-conclusion.md) | Project conclusion, key learnings, and architecture takeaways |
+| [screenshots/README.md](screenshots/README.md) | Actual uploaded AWS screenshots (6 files) & 13-item evidence checklist |
+| [docs/01-architecture.md](docs/01-architecture.md) | AWS architecture overview and traffic flows |
+| [docs/02-vpc-and-subnets.md](docs/02-vpc-and-subnets.md) | VPC, subnet, Internet Gateway, and CIDR allocation |
+| [docs/03-route-tables.md](docs/03-route-tables.md) | Route table entries, associations, and routing rationale |
+| [docs/04-vpc-peering.md](docs/04-vpc-peering.md) | Active VPC peering configuration and limits |
+| [docs/05-bastion-host.md](docs/05-bastion-host.md) | Bastion host and key-safe SSH ProxyJump guide |
+| [docs/06-security-groups.md](docs/06-security-groups.md) | Security group rules and stateful firewall behavior |
+| [docs/07-ec2-instances.md](docs/07-ec2-instances.md) | EC2 instance details and private host isolation |
+| [docs/08-connectivity-testing.md](docs/08-connectivity-testing.md) | Connectivity testing procedures & **Pending** results tracker |
+| [docs/09-conclusion.md](docs/09-conclusion.md) | Project conclusion and key architectural takeaways |
 
 ---
 
 ## Security & Hygiene Policy
 
-- **No Secrets Committed:** This repository intentionally contains **no** AWS passwords, IAM access keys, secret keys, session tokens, or `.pem` private key files.
-- **Private Workloads Stay Private:** `ewb-app-a` and `ewb-app-b` have no public IPv4 addresses and no internet routes.
-- **No Key Copying:** SSH authentication uses local `ProxyJump` so the private key stays strictly on the administrator's workstation.
+- **No Secrets Committed:** Contains **no** AWS passwords, IAM access keys, secret keys, session tokens, or `.pem` private key files.
+- **Private Hosts Isolated:** `ewb-app-a` and `ewb-app-b` have no public IPv4 addresses and no internet routes.

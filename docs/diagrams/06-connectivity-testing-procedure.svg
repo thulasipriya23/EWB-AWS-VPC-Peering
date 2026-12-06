@@ -1,0 +1,45 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="580" fill="#F8FAFC"/>
+  <rect width="1100" height="68" fill="#232F3E"/>
+  <text x="32" y="34" fill="#FFFFFF" font-size="22" font-weight="bold">6. Forward &amp; Reverse Connectivity Testing Procedure (Status: PENDING)</text>
+  <text x="32" y="55" fill="#FF9900" font-size="13" font-weight="bold">ILLUSTRATIVE DOCUMENTATION — NOT ACTUAL TEST RESULTS</text>
+
+  <rect x="45" y="105" width="235" height="190" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+  <text x="65" y="138" fill="#1E293B" font-size="15" font-weight="bold">Step 1: Baseline</text>
+  <text x="65" y="165" fill="#475569" font-size="12">Before peering / routes:</text>
+  <text x="65" y="190" fill="#0F172A" font-size="12">App-A -&gt; ping 10.20.1.10</text>
+  <text x="65" y="220" fill="#475569" font-size="12">Expected: No replies</text>
+  <rect x="65" y="245" width="110" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="120" y="264" text-anchor="middle" fill="#92400E" font-size="12" font-weight="bold">PENDING</text>
+
+  <rect x="305" y="105" width="235" height="190" rx="8" fill="#FFFFFF" stroke="#147EBA" stroke-width="2"/>
+  <text x="325" y="138" fill="#147EBA" font-size="15" font-weight="bold">Step 2: Forward Path</text>
+  <text x="325" y="165" fill="#475569" font-size="12">After peering + routes:</text>
+  <text x="325" y="190" fill="#0F172A" font-size="12">App-A -&gt; ping -c 4 10.20.1.10</text>
+  <text x="325" y="220" fill="#475569" font-size="12">Expected: 4 replies, 0% loss</text>
+  <rect x="325" y="245" width="110" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="380" y="264" text-anchor="middle" fill="#92400E" font-size="12" font-weight="bold">PENDING</text>
+
+  <rect x="565" y="105" width="235" height="190" rx="8" fill="#FFFFFF" stroke="#1E8449" stroke-width="2"/>
+  <text x="585" y="138" fill="#1E8449" font-size="15" font-weight="bold">Step 3: SSH &amp; Reverse</text>
+  <text x="585" y="165" fill="#475569" font-size="12">Laptop: ssh ewb-app-b</text>
+  <text x="585" y="190" fill="#0F172A" font-size="12">App-B -&gt; ping -c 4 10.10.2.10</text>
+  <text x="585" y="220" fill="#475569" font-size="12">Expected: 4 replies, 0% loss</text>
+  <rect x="585" y="245" width="110" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="640" y="264" text-anchor="middle" fill="#92400E" font-size="12" font-weight="bold">PENDING</text>
+
+  <rect x="825" y="105" width="235" height="190" rx="8" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+  <text x="845" y="138" fill="#B91C1C" font-size="15" font-weight="bold">Step 4: Failure Test</text>
+  <text x="845" y="165" fill="#475569" font-size="12">Remove App-B ICMP rule:</text>
+  <text x="845" y="190" fill="#0F172A" font-size="12">Ping stops -&gt; Restore rule</text>
+  <text x="845" y="220" fill="#475569" font-size="12">Expected: Ping resumes</text>
+  <rect x="845" y="245" width="110" height="28" rx="4" fill="#FEF3C7" stroke="#D97706"/>
+  <text x="900" y="264" text-anchor="middle" fill="#92400E" font-size="12" font-weight="bold">PENDING</text>
+
+  <!-- Bidirectional path bar -->
+  <rect x="45" y="340" width="1015" height="175" rx="10" fill="#FFFFFF" stroke="#232F3E" stroke-width="2"/>
+  <text x="75" y="375" fill="#232F3E" font-size="16" font-weight="bold">How Forward &amp; Return Paths Work Together</text>
+  <text x="75" y="408" fill="#147EBA" font-size="14" font-weight="bold">Forward Path:  ewb-app-a (10.10.2.10) -&gt; ewb-rt-a-private (10.20.0.0/16 -&gt; pcx) -&gt; ewb-a-b-peer -&gt; ewb-app-b (10.20.1.10)</text>
+  <text x="75" y="440" fill="#1E8449" font-size="14" font-weight="bold">Return Path:   ewb-app-b (10.20.1.10) -&gt; ewb-rt-b-private (10.10.0.0/16 -&gt; pcx) -&gt; ewb-a-b-peer -&gt; ewb-app-a (10.10.2.10)</text>
+  <text x="75" y="480" fill="#922B21" font-size="13" font-weight="bold">Notice: No live ping or SSH output has been captured yet. All verification tests remain PENDING.</text>
+</svg>

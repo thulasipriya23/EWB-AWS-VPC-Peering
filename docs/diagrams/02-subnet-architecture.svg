@@ -1,0 +1,56 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="580" fill="#F8FAFC"/>
+  <rect width="1100" height="68" fill="#232F3E"/>
+  <text x="32" y="34" fill="#FFFFFF" font-size="22" font-weight="bold">2. Subnet Architecture Diagram (Public vs. Private Isolation)</text>
+  <text x="32" y="55" fill="#FF9900" font-size="13" font-weight="bold">ILLUSTRATIVE DOCUMENTATION — NOT AN AWS CONSOLE SCREENSHOT</text>
+
+  <!-- Public Subnet Card -->
+  <rect x="45" y="110" width="315" height="390" rx="10" fill="#EBF5FB" stroke="#147EBA" stroke-width="2.5"/>
+  <text x="65" y="145" fill="#147EBA" font-size="18" font-weight="bold">Public Subnet A</text>
+  <text x="65" y="170" fill="#1B4F72" font-size="14">Name: ewb-a-public</text>
+  <text x="65" y="194" fill="#1B4F72" font-size="14">VPC: ewb-vpc-a (10.10.0.0/16)</text>
+  <text x="65" y="218" fill="#1B4F72" font-size="14">CIDR: 10.10.1.0/24</text>
+  <rect x="65" y="240" width="275" height="90" rx="6" fill="#FFFFFF" stroke="#2E86C1"/>
+  <text x="80" y="266" fill="#154360" font-size="13" font-weight="bold">Why Public?</text>
+  <text x="80" y="288" fill="#334155" font-size="12">- Route table ewb-rt-a-public</text>
+  <text x="80" y="308" fill="#334155" font-size="12">- Default route 0.0.0.0/0 -&gt; ewb-igw-a</text>
+  <rect x="65" y="350" width="275" height="120" rx="6" fill="#D6EAF8" stroke="#147EBA"/>
+  <text x="80" y="378" fill="#154360" font-size="14" font-weight="bold">Hosted Instance</text>
+  <text x="80" y="402" fill="#154360" font-size="13">ewb-bastion</text>
+  <text x="80" y="424" fill="#154360" font-size="13">Private IP: 10.10.1.10</text>
+  <text x="80" y="446" fill="#0E6251" font-size="13" font-weight="bold">Public IPv4: Enabled</text>
+
+  <!-- Private Subnet A Card -->
+  <rect x="392" y="110" width="315" height="390" rx="10" fill="#F4F6F7" stroke="#5D6D7E" stroke-width="2.5"/>
+  <text x="412" y="145" fill="#2C3E50" font-size="18" font-weight="bold">Private Subnet A</text>
+  <text x="412" y="170" fill="#34495E" font-size="14">Name: ewb-a-private</text>
+  <text x="412" y="194" fill="#34495E" font-size="14">VPC: ewb-vpc-a (10.10.0.0/16)</text>
+  <text x="412" y="218" fill="#34495E" font-size="14">CIDR: 10.10.2.0/24</text>
+  <rect x="412" y="240" width="275" height="90" rx="6" fill="#FFFFFF" stroke="#85929E"/>
+  <text x="427" y="266" fill="#1C2833" font-size="13" font-weight="bold">Why Private?</text>
+  <text x="427" y="288" fill="#334155" font-size="12">- Route table ewb-rt-a-private</text>
+  <text x="427" y="308" fill="#334155" font-size="12">- No 0.0.0.0/0 IGW or NAT route</text>
+  <rect x="412" y="350" width="275" height="120" rx="6" fill="#EBEDEF" stroke="#5D6D7E"/>
+  <text x="427" y="378" fill="#1C2833" font-size="14" font-weight="bold">Hosted Instance</text>
+  <text x="427" y="402" fill="#1C2833" font-size="13">ewb-app-a</text>
+  <text x="427" y="424" fill="#1C2833" font-size="13">Private IP: 10.10.2.10</text>
+  <text x="427" y="446" fill="#922B21" font-size="13" font-weight="bold">Public IPv4: Disabled (None)</text>
+
+  <!-- Private Subnet B Card -->
+  <rect x="740" y="110" width="315" height="390" rx="10" fill="#EAFAF1" stroke="#1E8449" stroke-width="2.5"/>
+  <text x="760" y="145" fill="#1E8449" font-size="18" font-weight="bold">Private Subnet B</text>
+  <text x="760" y="170" fill="#145A32" font-size="14">Name: ewb-b-private</text>
+  <text x="760" y="194" fill="#145A32" font-size="14">VPC: ewb-vpc-b (10.20.0.0/16)</text>
+  <text x="760" y="218" fill="#145A32" font-size="14">CIDR: 10.20.1.0/24</text>
+  <rect x="760" y="240" width="275" height="90" rx="6" fill="#FFFFFF" stroke="#27AE60"/>
+  <text x="775" y="266" fill="#0B5345" font-size="13" font-weight="bold">Why Private?</text>
+  <text x="775" y="288" fill="#334155" font-size="12">- Route table ewb-rt-b-private</text>
+  <text x="775" y="308" fill="#334155" font-size="12">- VPC B has no Internet Gateway</text>
+  <rect x="760" y="350" width="275" height="120" rx="6" fill="#D5F5E3" stroke="#1E8449"/>
+  <text x="775" y="378" fill="#0B5345" font-size="14" font-weight="bold">Hosted Instance</text>
+  <text x="775" y="402" fill="#0B5345" font-size="13">ewb-app-b</text>
+  <text x="775" y="424" fill="#0B5345" font-size="13">Private IP: 10.20.1.10</text>
+  <text x="775" y="446" fill="#922B21" font-size="13" font-weight="bold">Public IPv4: Disabled (None)</text>
+
+  <text x="550" y="540" text-anchor="middle" fill="#475569" font-size="13">All three subnets use explicit route table associations in Region ap-southeast-2</text>
+</svg>

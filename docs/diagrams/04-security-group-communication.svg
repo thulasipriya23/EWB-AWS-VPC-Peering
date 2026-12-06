@@ -1,0 +1,48 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="580" fill="#F8FAFC"/>
+  <rect width="1100" height="68" fill="#232F3E"/>
+  <text x="32" y="34" fill="#FFFFFF" font-size="22" font-weight="bold">4. Security Group Communication Rules (/32 Least Privilege)</text>
+  <text x="32" y="55" fill="#FF9900" font-size="13" font-weight="bold">ILLUSTRATIVE DOCUMENTATION — NOT AN AWS CONSOLE SCREENSHOT</text>
+
+  <!-- SG Bastion -->
+  <rect x="45" y="120" width="300" height="340" rx="10" fill="#FFFFFF" stroke="#147EBA" stroke-width="2.5"/>
+  <rect x="45" y="120" width="300" height="44" rx="10" fill="#147EBA"/>
+  <text x="195" y="148" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold">ewb-sg-bastion (VPC A)</text>
+  <text x="65" y="192" fill="#0E6251" font-size="14" font-weight="bold">Inbound Rule:</text>
+  <rect x="65" y="206" width="260" height="72" rx="6" fill="#EBF5FB" stroke="#2E86C1"/>
+  <text x="80" y="232" fill="#154360" font-size="13" font-weight="bold">SSH / TCP Port 22</text>
+  <text x="80" y="256" fill="#1B4F72" font-size="12">Source: Admin Public IP /32</text>
+  <text x="65" y="315" fill="#334155" font-size="13" font-weight="bold">Outbound: Default Allow All</text>
+  <text x="65" y="345" fill="#64748B" font-size="12">Protects Bastion from 0.0.0.0/0 SSH scans</text>
+
+  <!-- SG App-A -->
+  <rect x="400" y="120" width="300" height="340" rx="10" fill="#FFFFFF" stroke="#5D6D7E" stroke-width="2.5"/>
+  <rect x="400" y="120" width="300" height="44" rx="10" fill="#5D6D7E"/>
+  <text x="550" y="148" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold">ewb-sg-app-a (VPC A)</text>
+  <text x="420" y="192" fill="#0E6251" font-size="14" font-weight="bold">Inbound Rules:</text>
+  <rect x="420" y="206" width="260" height="62" rx="6" fill="#EBEDEF" stroke="#5D6D7E"/>
+  <text x="435" y="230" fill="#1C2833" font-size="13" font-weight="bold">1) SSH / TCP Port 22</text>
+  <text x="435" y="252" fill="#34495E" font-size="12">Source: 10.10.1.10/32 (Bastion)</text>
+  <rect x="420" y="282" width="260" height="68" rx="6" fill="#FEF9E7" stroke="#D4AC0D"/>
+  <text x="435" y="306" fill="#7D6608" font-size="13" font-weight="bold">2) ICMP Echo (Type 8, Code 0)</text>
+  <text x="435" y="328" fill="#7D6608" font-size="12">Source: 10.20.1.10/32 (App-B)</text>
+  <text x="420" y="382" fill="#334155" font-size="13" font-weight="bold">Outbound: Default Allow All</text>
+
+  <!-- SG App-B -->
+  <rect x="755" y="120" width="300" height="340" rx="10" fill="#FFFFFF" stroke="#1E8449" stroke-width="2.5"/>
+  <rect x="755" y="120" width="300" height="44" rx="10" fill="#1E8449"/>
+  <text x="905" y="148" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="bold">ewb-sg-app-b (VPC B)</text>
+  <text x="775" y="192" fill="#0E6251" font-size="14" font-weight="bold">Inbound Rules:</text>
+  <rect x="775" y="206" width="260" height="62" rx="6" fill="#D5F5E3" stroke="#1E8449"/>
+  <text x="790" y="230" fill="#0B5345" font-size="13" font-weight="bold">1) SSH / TCP Port 22</text>
+  <text x="790" y="252" fill="#145A32" font-size="12">Source: 10.10.1.10/32 (Bastion)</text>
+  <rect x="775" y="282" width="260" height="68" rx="6" fill="#FEF9E7" stroke="#D4AC0D"/>
+  <text x="790" y="306" fill="#7D6608" font-size="13" font-weight="bold">2) ICMP Echo (Type 8, Code 0)</text>
+  <text x="790" y="328" fill="#7D6608" font-size="12">Source: 10.10.2.10/32 (App-A)</text>
+  <text x="775" y="382" fill="#334155" font-size="13" font-weight="bold">Outbound: Default Allow All</text>
+
+  <line x1="345" y1="238" x2="400" y2="238" stroke="#147EBA" stroke-width="3"/>
+  <line x1="700" y1="316" x2="755" y2="316" stroke="#D4AC0D" stroke-width="3"/>
+
+  <text x="550" y="520" text-anchor="middle" fill="#475569" font-size="13">Security groups are stateful: replies to permitted SSH and ICMP requests are allowed automatically</text>
+</svg>
