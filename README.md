@@ -16,18 +16,18 @@ A professional, beginner-friendly AWS networking project demonstrating private c
 | **VPC Peering (`ewb-a-b-peer`)** | **Active** (`ewb-vpc-a` ↔ `ewb-vpc-b`) |
 | **Route Tables** | Peering routes configured across public and private route tables |
 | **Security Groups** | Least-privilege SSH and ICMP rules configured |
-| **SSH & Ping Connectivity Tests** | **Pending** (awaiting actual test execution and terminal evidence) |
+| **SSH & Ping Connectivity Tests** | **Not Tested Yet** (awaiting actual test execution and terminal evidence) |
 
 > **Evidence vs. Illustrations Notice:**
-> - **Actual Uploaded AWS Console Evidence:** 6 genuine setup screenshots are preserved in [screenshots/](screenshots/) and tracked in [screenshots/README.md](screenshots/README.md).
-> - **Illustrative Documentation Diagrams:** 7 AWS-style architecture and workflow diagrams are provided in `docs/diagrams/` purely as **illustrative documentation** (they are not AWS Console screenshots).
-> - **Connectivity Tests:** SSH and ICMP ping tests remain **Pending** until real outputs are captured.
+> - **Actual Uploaded AWS Console Evidence:** 8 genuine setup screenshots are preserved in [screenshots/](screenshots/) and tracked in [screenshots/README.md](screenshots/README.md).
+> - **Illustrative Documentation Diagrams:** 7 AWS-style architecture and workflow diagrams are provided in `docs/diagrams/` purely as **Illustrative Diagram — Not Actual AWS Console Evidence**.
+> - **Connectivity Testing:** SSH and ICMP ping tests remain **Not Tested Yet** until real outputs are captured.
 
 ---
 
 ## Illustrative Architecture & Workflow Diagrams (`docs/diagrams/`)
 
-*(Labeled as illustrative documentation—not AWS Console screenshots.)*
+*(Each labeled: **Illustrative Diagram — Not Actual AWS Console Evidence**.)*
 
 1. [VPC Peering Architecture Diagram](docs/diagrams/01-vpc-peering-architecture.svg)
 2. [Subnet Architecture Diagram](docs/diagrams/02-subnet-architecture.svg)
@@ -43,15 +43,16 @@ A professional, beginner-friendly AWS networking project demonstrating private c
 
 | Resource | Purpose |
 |---|---|
-| [screenshots/README.md](screenshots/README.md) | Actual uploaded AWS screenshots (6 files) & 13-item evidence checklist |
+| [index.html](index.html) | Mobile-friendly project status website |
+| [screenshots/README.md](screenshots/README.md) | Actual uploaded AWS screenshots (8 files) & 13-item evidence checklist |
 | [docs/01-architecture.md](docs/01-architecture.md) | AWS architecture overview and traffic flows |
 | [docs/02-vpc-and-subnets.md](docs/02-vpc-and-subnets.md) | VPC, subnet, Internet Gateway, and CIDR allocation |
 | [docs/03-route-tables.md](docs/03-route-tables.md) | Route table entries, associations, and routing rationale |
 | [docs/04-vpc-peering.md](docs/04-vpc-peering.md) | Active VPC peering configuration and limits |
 | [docs/05-bastion-host.md](docs/05-bastion-host.md) | Bastion host and key-safe SSH ProxyJump guide |
-| [docs/06-security-groups.md](docs/06-security-groups.md) | Security group rules and stateful firewall behavior |
+| [docs/06-security-groups.md](docs/diagrams/04-security-group-communication.svg) / [docs/06-security-groups.md](docs/06-security-groups.md) | Security group rules and stateful firewall behavior |
 | [docs/07-ec2-instances.md](docs/07-ec2-instances.md) | EC2 instance details and private host isolation |
-| [docs/08-connectivity-testing.md](docs/08-connectivity-testing.md) | Connectivity testing procedures & **Pending** results tracker |
+| [docs/08-connectivity-testing.md](docs/08-connectivity-testing.md) | Connectivity testing procedures (**Not Tested Yet**) |
 | [docs/09-conclusion.md](docs/09-conclusion.md) | Project conclusion and key architectural takeaways |
 
 ---
