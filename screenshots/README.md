@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Actual Uploaded AWS Console Evidence (8 Genuine Screenshots)
+## 1. Actual Uploaded AWS Console Evidence (9 Genuine Screenshots)
 
 | File | What It Actually Proves | Related Checklist Item |
 |---|---|---|
@@ -26,7 +26,7 @@
 
 - [x] `01-vpc-list-ap-southeast-2.png` — **Supported** by `07-vpc-ewb-vpc-a.jpg` (`10.10.0.0/16`) & `08-vpc-ewb-vpc-b.jpg` (`10.20.0.0/16`)
 - [ ] `02-subnets-and-igw.png` — **Partial** (Have `ewb-a-private` & `ewb-b-private`; still need `ewb-a-public` and `ewb-igw-a` attached)
-- [ ] `03-peering-active.png` — **Not Tested / Pending** (Capture `Peering connections` showing `ewb-a-b-peer` as `Active`)
+- [x] `03-peering-active.png` — **Completed** (`ewb-vpc-peering` / `pcx-07023c2c3c8ff1123` Active between `ewb-vpc-a` & `ewb-vpc-b`)
 - [ ] `04-route-table-a-public.png` — **Partial** (Have initial & IGW routes; still need `10.20.0.0/16 -> pcx` & explicit subnet association)
 - [ ] `05-route-table-a-private.png` — **Pending** (Capture `ewb-rt-a-private` routes & association to `ewb-a-private`)
 - [ ] `06-route-table-b-private.png` — **Pending** (Capture `ewb-rt-b-private` routes & association to `ewb-b-private`)
@@ -51,3 +51,4 @@
 5. [05-bastion-ssh-flow.svg](../docs/diagrams/05-bastion-ssh-flow.svg)
 6. [06-connectivity-testing-procedure.svg](../docs/diagrams/06-connectivity-testing-procedure.svg)
 7. [07-aws-cleanup-checklist.svg](../docs/diagrams/07-aws-cleanup-checklist.svg)
+
